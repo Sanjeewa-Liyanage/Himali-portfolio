@@ -8,7 +8,7 @@ const LOCAL_DATA_PATH = path.join(process.cwd(), 'data', 'portfolio.json');
 // Typically Netlify injects NETLIFY=true
 const IS_NETLIFY = process.env.NETLIFY === 'true' || process.env.NETLIFY_BLOBS_CONTEXT;
 
-export async function updatePortfolioData(data: any) {
+export async function updatePortfolioData(data: unknown) {
   if (IS_NETLIFY) {
     try {
       const store = getStore('portfolio-data');

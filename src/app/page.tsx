@@ -1,13 +1,8 @@
-import CyberMetropolis from '@/components/CyberMetropolis';
-import ProfileCard from '@/components/ProfileCard';
-import ApiTester from '@/components/ApiTester';
-import { getContributionSkyline, githubUsernameFromUrl } from '@/lib/github';
+import DeepSeaArchive from '@/components/dive/DeepSeaArchive';
 import { SITE_DESCRIPTION, SITE_URL } from '@/lib/site';
 import data from '../../data/portfolio.json';
 
-export default async function Home() {
-  const skyline = await getContributionSkyline(githubUsernameFromUrl(data.profile?.github));
-
+export default function Home() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -78,57 +73,14 @@ export default async function Home() {
   };
 
   return (
-    <main className="min-h-screen p-4 md:p-8 max-w-[1600px] w-full mx-auto space-y-16">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
         }}
       />
-      {/* HEADER */}
-      <header className="flex items-center justify-between py-4 border-b border-white/10">
-        <div className="flex flex-col">
-          <h1 className="text-2xl font-bold tracking-tighter text-white glow-text-cyan">
-            {data.profile.name}
-          </h1>
-          <p className="text-sm font-mono text-neon-emerald">
-            &gt; {data.profile.title}
-          </p>
-        </div>
-
-
-      </header>
-
-      {/* PROFILE SECTION */}
-      <section id="profile" className="space-y-4">
-        <h2 className="text-xl font-mono text-gray-300">
-          <span className="text-neon-cyan">#</span> OPERATOR_PROFILE
-        </h2>
-        <ProfileCard profile={data.profile} />
-      </section>
-
-      {/* UNIFIED CITY SECTION */}
-      <section id="topology" className="space-y-4">
-        <h2 className="text-xl font-mono text-gray-300 flex justify-between items-center">
-          <span><span className="text-neon-cyan">#</span> CYBER_METROPOLIS</span>
-          <span className="text-xs text-neon-emerald/50 animate-pulse">SYSTEM_OPTIMIZED</span>
-        </h2>
-        <CyberMetropolis projects={data.projects} experiences={data.experience} skills={data.skills} education={data.profile.education} skyline={skyline} profileName={data.profile.name} />
-      </section>
-
-      {/* CONTACT SECTION */}
-      <section id="ping" className="space-y-4">
-        <h2 className="text-xl font-mono text-gray-300">
-          <span className="text-neon-cyan">#</span> PING_ENDPOINT
-        </h2>
-        <ApiTester profile={data.profile} />
-      </section>
-
-      {/* FOOTER */}
-      <footer className="py-8 text-center text-xs font-mono text-gray-500 border-t border-white/10 mt-16">
-        <p>SYSTEM UPTIME: <span className="text-neon-emerald">99.99%</span></p>
-        <p className="mt-2 text-gray-600 cursor-default" title="Press Ctrl+Shift+A">SUDO ACCESS_RESTRICTED</p>
-      </footer>
-    </main>
+      <DeepSeaArchive />
+    </>
   );
 }

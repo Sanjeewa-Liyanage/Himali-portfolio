@@ -1,11 +1,11 @@
 'use client';
+/* eslint-disable @typescript-eslint/no-explicit-any -- the admin editor works on loosely shaped JSON from data/portfolio.json */
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Terminal, X, Save, Plus, Trash2, Upload, Download } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import portfolioDataJson from '../../data/portfolio.json';
-import LandmarkEditor from './LandmarkEditor';
 
 export default function AdminOverlay() {
   const [isOpen, setIsOpen] = useState(false);
@@ -436,16 +436,6 @@ export default function AdminOverlay() {
                                         }}
                                       />
                                     </div>
-                                    <LandmarkEditor
-                                      project={proj}
-                                      onChange={landmark => {
-                                        const newProjs = [...portfolioData.projects];
-                                        const next = { ...newProjs[index] };
-                                        delete next.landmark;
-                                        newProjs[index] = landmark ? { ...next, landmark } : next;
-                                        setPortfolioData({ ...portfolioData, projects: newProjs });
-                                      }}
-                                    />
                                   </div>
                                 </div>
                               ))}
