@@ -1,14 +1,22 @@
 {
   "profile": {
-    "name": "Sanjeewa Liyanage",
-    "title": "Full Stack Developer",
+    "name": "Himali Thennakoon",
+    "title": "Full Stack Developer, QA Engineer and Business Analyst",
     "location": "Sri Lanka",
-    "email": "liyanages158@gmail.com",
-    "phone": "070 612 0481",
-    "github": "https://github.com/Sanjeewa-Liyanage",
+    "email": "himalim2022@gmail.com",
+    "phone": "071 8829934",
+    "github": "https://github.com/Himali-M-Thennakoon",
     "linkedin": "https://lk.linkedin.com/in/sanjeewa-prabath-liyanage",
     "about": "I am a Full-Stack Developer and Industrial Information Technology undergraduate at Uva Wellassa University of Sri Lanka. With hands-on industry experience building scalable web and mobile solutions, I specialize in modern technologies like Nest.js, Next.js, and Laravel. Whether developing intelligent route optimization algorithms or full-featured educational platforms, I am dedicated to turning complex problems into user-friendly digital products.",
     "education": [
+      {
+        "id": "edu1796412255522",
+        "institution": "IBS Campus",
+        "type": "DIPLOMA",
+        "color": "#00f3ff",
+        "year": "2023",
+        "areaOfStudy": "Dip in Human Resource Management"
+      },
       {
         "id": "edu1",
         "institution": "Uva Wellassa University of Sri Lanka",
@@ -19,10 +27,10 @@
       },
       {
         "id": "edu1784819603233",
-        "institution": "Esoft Metro College Jaela",
+        "institution": "Wayamba University of SriLanka",
         "type": "DIPLOMA",
         "color": "#2bff00",
-        "year": "2019",
+        "year": "2025",
         "areaOfStudy": "Dip in Information Technology "
       }
     ]
