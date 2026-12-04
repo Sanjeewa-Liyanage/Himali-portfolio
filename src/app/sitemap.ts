@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: SITE_URL,
       changeFrequency: 'weekly',
       priority: 1,
-      images: [`${SITE_URL}/sanjeewa_pro.png`],
+      images: [`${SITE_URL}/himali.jpeg`],
     },
   ];
 }

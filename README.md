@@ -1,4 +1,4 @@
-# The Deep-Sea Archive — Sanjeewa Liyanage
+# The Deep-Sea Archive — Himali Thennakoon
 
 An interactive underwater dive through my work. A procedural ROV guides visitors past
 project capsules, experience log stations, a skills equipment station and a contact
@@ -18,7 +18,7 @@ npx tsc --noEmit
 ```
 
 No API keys, paid services or external model files are needed. The 3D scene is entirely
-procedural; the only static assets are `public/sanjeewa_pro.png` (portrait) and the fonts
+procedural; the only static assets are `public/himali.jpeg` (portrait) and the fonts
 that `next/font` downloads at build time.
 
 ## Edit content

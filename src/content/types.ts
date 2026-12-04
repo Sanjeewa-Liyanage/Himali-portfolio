@@ -10,7 +10,7 @@ export interface ProfileContent {
   location: Maybe<string>;
   tagline: string;
   about: Maybe<string>;
-  /** Path under /public, e.g. "/sanjeewa_pro.png". */
+  /** Path under /public, e.g. "/profile.jpeg". */
   photo: Maybe<string>;
   education: EducationEntry[];
 }

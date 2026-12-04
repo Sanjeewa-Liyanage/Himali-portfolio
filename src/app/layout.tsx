@@ -18,38 +18,37 @@ import AdminOverlay from "@/components/AdminOverlay";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Sanjeewa Liyanage | Full-Stack Developer",
-    template: "%s | Sanjeewa Liyanage"
+    default: "Himali Thennakoon | Full Stack Developer",
+    template: "%s | Himali Thennakoon"
   },
   description: SITE_DESCRIPTION,
   keywords: [
-    "Sanjeewa Liyanage", 
-    "Prabath Sanjeewa", 
-    "Prabath Liyanage", 
-    "Prabath Sanjeewa Liyanage", 
+    "Himali Thennakoon",
+    "Himali M. Thennakoon",
+    "QA Engineer",
+    "Business Analyst",
     "The Maths Class", 
     "Full Stack Developer Sri Lanka",
     "Uva Wellassa University of Sri Lanka",
     "Esoft Metro College Jaela",
-    "UnicusX Private Limited",
-    "Web Wizards",
-    "MCS Computer Systems",
+    "FOSS UWU",
+    "Women in FOSS UWU",
     "CSI Dev Team"
   ],
-  authors: [{ name: "Sanjeewa Liyanage", url: SITE_URL }],
-  creator: "Sanjeewa Liyanage",
-  publisher: "Sanjeewa Liyanage",
+  authors: [{ name: "Himali Thennakoon", url: SITE_URL }],
+  creator: "Himali Thennakoon",
+  publisher: "Himali Thennakoon",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
-    title: "Sanjeewa Liyanage | Full-Stack Developer",
+    title: "Himali Thennakoon | Full Stack Developer",
     description: SITE_DESCRIPTION,
     siteName: SITE_NAME,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sanjeewa Liyanage | Full-Stack Developer",
+    title: "Himali Thennakoon | Full Stack Developer",
     description: SITE_DESCRIPTION,
   },
   alternates: {

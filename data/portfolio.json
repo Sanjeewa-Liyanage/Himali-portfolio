@@ -6,7 +6,7 @@
     "email": "himalim2022@gmail.com",
     "phone": "071 8829934",
     "github": "https://github.com/Himali-M-Thennakoon",
-    "linkedin": "https://lk.linkedin.com/in/sanjeewa-prabath-liyanage",
+    "linkedin": "https://www.linkedin.com/in/himali-thennakoon/",
     "about": "I am a Full-Stack Developer and Industrial Information Technology undergraduate at Uva Wellassa University of Sri Lanka. With hands-on industry experience building scalable web and mobile solutions, I specialize in modern technologies like Nest.js, Next.js, and Laravel. Whether developing intelligent route optimization algorithms or full-featured educational platforms, I am dedicated to turning complex problems into user-friendly digital products.",
     "education": [
       {
@@ -37,20 +37,8 @@
   },
   "skills": [
     {
-      "id": "s1796250379829",
+      "id": "s1796413851100",
       "name": "Netlify",
-      "category": "Other",
-      "level": "Intermediate"
-    },
-    {
-      "id": "s1796250361732",
-      "name": "Supabase",
-      "category": "Other",
-      "level": "Intermediate"
-    },
-    {
-      "id": "s1796250337890",
-      "name": "Firebase",
       "category": "Other",
       "level": "Intermediate"
     },
@@ -67,26 +55,8 @@
       "level": "Intermediate"
     },
     {
-      "id": "s1796250277399",
-      "name": "NginX",
-      "category": "DevOps",
-      "level": "Intermediate"
-    },
-    {
       "id": "s1796250253238",
       "name": "GitHub",
-      "category": "DevOps",
-      "level": "Intermediate"
-    },
-    {
-      "id": "s1796250223409",
-      "name": "Docker",
-      "category": "DevOps",
-      "level": "Intermediate"
-    },
-    {
-      "id": "s1796250194910",
-      "name": "Oracle Cloud",
       "category": "DevOps",
       "level": "Intermediate"
     },
@@ -112,12 +82,6 @@
       "id": "s1796249785365",
       "name": "php",
       "category": "Languages",
-      "level": "Intermediate"
-    },
-    {
-      "id": "s1796249771584",
-      "name": "React Native",
-      "category": "Frontend",
       "level": "Intermediate"
     },
     {
@@ -204,48 +168,6 @@
       "metrics": "Latency: 6ms"
     },
     {
-      "id": "s11",
-      "name": "Microsoft SQL Server",
-      "category": "Database",
-      "status": "HEALTHY",
-      "metrics": "Latency: 12ms"
-    },
-    {
-      "id": "s12",
-      "name": "Supabase",
-      "category": "BackendService",
-      "status": "HEALTHY",
-      "metrics": "Uptime: 99.99%"
-    },
-    {
-      "id": "s13",
-      "name": "Firebase",
-      "category": "BackendService",
-      "status": "HEALTHY",
-      "metrics": "Uptime: 99.9%"
-    },
-    {
-      "id": "s14",
-      "name": "Google Cloud",
-      "category": "DevOps",
-      "status": "HEALTHY",
-      "metrics": "Uptime: 100%"
-    },
-    {
-      "id": "s15",
-      "name": "Microsoft Azure",
-      "category": "DevOps",
-      "status": "HEALTHY",
-      "metrics": "Uptime: 100%"
-    },
-    {
-      "id": "s16",
-      "name": "Linux",
-      "category": "Other",
-      "status": "HEALTHY",
-      "metrics": "Load: 0.45"
-    },
-    {
       "id": "s17",
       "name": "Git",
       "category": "Other",
@@ -269,61 +191,6 @@
   ],
   "projects": [
     {
-      "id": "p1796251446348",
-      "title": "IMPETUS - International Research Conference Web",
-      "description": "A professional research conference website for UWU and IEEE UWU SB, providing conference information, submissions, schedules, speakers, and event updates. The website is developed and maintained by the CSI Dev Team at UWU.",
-      "architecture": "A client-server web application built to showcase conference information and support academic event management. It includes responsive public pages and administrative features for updating conference details, managing publications, and organizing event activities.",
-      "techStack": [
-        "Next.js",
-        "MySQL",
-        "SpringBoot",
-        "Java",
-        "Docker"
-      ],
-      "githubUrl": "",
-      "method": "GET",
-      "endpoint": "/api/v1/new/IMPETUS",
-      "status": "completed",
-      "type": "project",
-      "demoUrl": "https://impetus.uwu.ac.lk/"
-    },
-    {
-      "id": "p1796250405803",
-      "title": "ITMS – University Industry Training Management System",
-      "description": "A university internship tracking platform that connects students, academic staff, and industry partners to support internship coordination and progress monitoring. The project is managed by the CSI Dev Team at UWU.",
-      "architecture": "A client-server web application that supports internship tracking through role-based dashboards and digital workflows. It includes tools for industry coordinators and supervisors to manage placements and provide feedback.",
-      "techStack": [
-        "React - Vite",
-        "Laravel",
-        "MySQL",
-        "Docker"
-      ],
-      "githubUrl": "",
-      "method": "GET",
-      "endpoint": "/api/v1/new/ITMS",
-      "status": "completed",
-      "type": "project"
-    },
-    {
-      "id": "p1784820457618",
-      "title": "Stock Analyzing Python Model",
-      "description": "A real-time stock analysis and intelligence application designed to process financial market data, leverage Hugging Face AI models, and stream live analytical insights directly to a web interface. The project integrates external financial APIs and machine learning libraries with a lightweight web client for live monitoring and visualization.",
-      "architecture": "An event-driven client-server architecture utilizing an asynchronous Python WebSocket server to fetch external financial API data, run NLP and AI model inference via Hugging Face integrations, and push real-time updates to a frontend client. The backend environment and machine learning dependencies are cleanly isolated and managed for seamless deployment.",
-      "techStack": [
-        "Python",
-        "WebSockets",
-        "Hugging Face API",
-        "External Financial APIs",
-        "HTML",
-        "JavaScript"
-      ],
-      "githubUrl": "https://github.com/sanjeewa-liyanage/Stock_analyzing_py_Model",
-      "method": "GET",
-      "endpoint": "/api/v1/projects/SAPM",
-      "status": "completed",
-      "type": "project"
-    },
-    {
       "id": "p1784614258160",
       "title": "The Maths Class ",
       "description": "A comprehensive Learning Management System (LMS) developed for a tuition center to streamline enrollment, digital content delivery, and administration. Key features include a custom video interaction tracker with a \"Confusion Heatmap\" algorithm, QR-based smart attendance with automated SMS notifications, and an integrated e-commerce system with a shopping cart and scalable payment factory for digital study packs.  ",
@@ -337,7 +204,6 @@
         "PostCSS",
         "Blade"
       ],
-      "githubUrl": "https://github.com/sanjeewa-liyanage/the_maths_class",
       "method": "GET",
       "endpoint": "/api/v1/projects/themathsclass",
       "demoUrl": "https://themathsclz.lk/",
@@ -356,7 +222,6 @@
         "PostgreSQL",
         "Next.js"
       ],
-      "githubUrl": "https://github.com/sanjeewa-liyanage/fixpoint_backend",
       "method": "GET",
       "endpoint": "/api/v1/projects/fixpoint",
       "status": "completed",
@@ -381,48 +246,18 @@
   ],
   "experience": [
     {
-      "id": "e1784653962527",
-      "timestamp": "2022 - 2023",
-      "organization": "MCS Computer Systems ",
-      "role": "IT support and Technician",
-      "breakdown": [
-        "Maintaining Kiosk and Teller Scanners",
-        "Repair Kiosk and Teller Scanner ",
-        ""
-      ]
+      "id": "v-foss-uwu-2026",
+      "timestamp": "2026 - 2027",
+      "organization": "FOSS UWU",
+      "role": "Lead Marketing and Publicity",
+      "breakdown": []
     },
     {
-      "id": "e1",
-      "timestamp": "2025-2026",
-      "organization": "UnicusX Private Limited",
-      "role": "Full-Stack Developer",
-      "breakdown": [
-        "Developing core backend architecture and API gateways.",
-        "Building responsive frontend components using React and Next.js.",
-        "Managing system data flow with Java and TypeScript."
-      ]
-    },
-    {
-      "id": "e2",
-      "timestamp": "2023-2024",
-      "organization": "Web Wizards",
-      "role": "Full-Stack Developer",
-      "breakdown": [
-        "Developing core backend architecture and API gateways.",
-        "Building responsive frontend components using React and Next.js.",
-        "Managing system data flow with Java and TypeScript."
-      ]
-    },
-    {
-      "id": "e1784619047885",
-      "timestamp": "Present",
-      "organization": "CSI Dev Team",
-      "role": "Trainee Web Developer",
-      "breakdown": [
-        "Developing core backend architecture and API gateways.",
-        "Building responsive frontend components using React and Next.js.",
-        "Managing system data flow with Java and TypeScript."
-      ]
+      "id": "v-wif-uwu-2025",
+      "timestamp": "2025 - 2026",
+      "organization": "Women in FOSS UWU",
+      "role": "Committee Member",
+      "breakdown": []
     }
   ]
 }

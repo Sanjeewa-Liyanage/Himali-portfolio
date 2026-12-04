@@ -102,7 +102,7 @@ export function ExperienceTimeline({
   level: Level;
   activeId?: string | null;
 }) {
-  if (entries.length === 0) return <Placeholder>Experience to be added</Placeholder>;
+  if (entries.length === 0) return <Placeholder>Volunteer experience to be added</Placeholder>;
   return (
     <ol className="timeline">
       {entries.map((e) => (

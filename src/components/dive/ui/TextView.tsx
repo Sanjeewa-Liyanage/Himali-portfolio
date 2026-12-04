@@ -62,7 +62,7 @@ export function TextView({ content }: { content: PortfolioContent }) {
         </section>
 
         <section id="text-experience" tabIndex={-1} aria-labelledby="t-experience">
-          <h2 id="t-experience">Experience</h2>
+          <h2 id="t-experience">Volunteer experience</h2>
           <ExperienceTimeline entries={content.experience} level={3} />
         </section>
 

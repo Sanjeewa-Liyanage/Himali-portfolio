@@ -23,7 +23,7 @@ function describe(target: Target, content: PortfolioContent) {
       return { code: 'AC · Archive record', title: p?.title ?? PLACEHOLDER.emptyCapsule };
     }
     case 'log':
-      return { code: 'LOG · Experience', title: 'Experience log' };
+      return { code: 'LOG · Volunteering', title: 'Volunteer log' };
     case 'skills':
       return { code: 'EX-04 · Equipment station', title: 'Skills and tools' };
     case 'contact':

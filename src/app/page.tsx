@@ -6,44 +6,23 @@ export default function Home() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "Sanjeewa Liyanage",
-    "alternateName": ["Prabath Sanjeewa", "Prabath Liyanage", "Prabath Sanjeewa Liyanage"],
-    "jobTitle": "Full-Stack Developer",
+    "name": data.profile.name,
+    "jobTitle": data.profile.title,
     "url": SITE_URL,
     "mainEntityOfPage": SITE_URL,
-    "image": `${SITE_URL}/sanjeewa_pro.png`,
+    "image": `${SITE_URL}/himali.jpeg`,
     "description": SITE_DESCRIPTION,
     "email": data.profile.email,
     "sameAs": [data.profile.github, data.profile.linkedin],
     "knowsAbout": data.skills.map((skill) => skill.name),
-    "alumniOf": [
-      {
-        "@type": "CollegeOrUniversity",
-        "name": "Uva Wellassa University of Sri Lanka"
-      },
-      {
-        "@type": "CollegeOrUniversity",
-        "name": "Esoft Metro College Jaela"
-      }
-    ],
-    "worksFor": [
-      {
-        "@type": "Organization",
-        "name": "UnicusX Private Limited"
-      },
-      {
-        "@type": "Organization",
-        "name": "Web Wizards"
-      },
-      {
-        "@type": "Organization",
-        "name": "CSI Dev Team"
-      },
-      {
-        "@type": "Organization",
-        "name": "MCS Computer Systems"
-      }
-    ],
+    "alumniOf": data.profile.education.map((entry) => ({
+      "@type": "EducationalOrganization",
+      "name": entry.institution.trim(),
+    })),
+    "memberOf": data.experience.map((entry) => ({
+      "@type": "Organization",
+      "name": entry.organization.trim(),
+    })),
     "makesOffer": [
       {
         "@type": "Offer",

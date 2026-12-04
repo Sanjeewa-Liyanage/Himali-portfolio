@@ -93,7 +93,7 @@ export function ZoneCard({ content }: { content: PortfolioContent }) {
           ))}
         </ul>
         {content.otherProjects.length > 0 && (
-          <details className="card__more">
+          <details className="card__more" open>
             <summary>More archive records ({content.otherProjects.length})</summary>
             <ul className="object-list object-list--compact">
               {content.otherProjects.map((p) => (
@@ -109,7 +109,7 @@ export function ZoneCard({ content }: { content: PortfolioContent }) {
   } else if (zone === 2) {
     body = (
       <>
-        <p className="card__lede">Recorders along the slope hold my work history. Open any log for the full timeline.</p>
+        <p className="card__lede">Recorders along the slope hold my volunteer roles. Open any log for the full timeline.</p>
         <ul className="object-list">
           {content.experience.map((e, i) => (
             <li key={e.id}>

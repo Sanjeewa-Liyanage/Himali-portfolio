@@ -65,10 +65,10 @@ export const CAPSULES: { position: V3 }[] = [
 ];
 
 export const LOG_STATIONS: { position: V3; yaw: number }[] = [
-  { position: [3.2, -40.9, -5.4], yaw: 0.5 },
-  { position: [7.4, -39.9, -9.6], yaw: 0.1 },
-  { position: [11.6, -41.3, -6.4], yaw: -0.5 },
-  { position: [8.4, -42.2, -2.4], yaw: -0.2 },
+  { position: [5.4, -40.8, -6.2], yaw: 0.35 },
+  { position: [9.8, -40.1, -8.6], yaw: -0.25 },
+  { position: [3.2, -41.3, -3.6], yaw: 0.5 },
+  { position: [12, -41.5, -5.2], yaw: -0.5 },
 ];
 
 export const SKILL_STATION = { position: [-5.6, -57.2, -7.4] as V3, radius: 3.1 };

@@ -1,6 +1,6 @@
 'use client';
 
-// Route stations: the surface station (about), log devices (experience), the equipment
+// Route stations: the surface station (about), log devices (volunteer experience), the equipment
 // station (skills) and the communication beacon (contact).
 
 import { RoundedBox } from '@react-three/drei';

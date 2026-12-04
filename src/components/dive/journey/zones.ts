@@ -12,7 +12,7 @@ export interface Zone {
 export const ZONES: Zone[] = [
   { id: 'about', nav: 'About', name: 'Surface Station', code: 'ST-00' },
   { id: 'projects', nav: 'Projects', name: 'Archive Capsules', code: 'AC' },
-  { id: 'experience', nav: 'Experience', name: 'Log Stations', code: 'LOG' },
+  { id: 'experience', nav: 'Volunteering', name: 'Log Stations', code: 'LOG' },
   { id: 'skills', nav: 'Skills', name: 'Experimental Zone', code: 'EX-04' },
   { id: 'contact', nav: 'Contact', name: 'Communication Beacon', code: 'CB-05' },
 ];

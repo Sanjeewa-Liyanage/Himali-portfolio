@@ -26,13 +26,13 @@ import type {
 // ---------------------------------------------------------------------------
 const CAPSULE_ASSIGNMENTS: { code: string; exhibit: CapsuleSlot['exhibit']; exhibitLabel: string; projectId: string | null }[] = [
   { code: 'AC-01', exhibit: 'console', exhibitLabel: 'Web platform exhibit', projectId: 'p1784614258160' },
-  { code: 'AC-02', exhibit: 'architecture', exhibitLabel: 'System architecture exhibit', projectId: 'p1784820457618' },
-  { code: 'AC-03', exhibit: 'phone', exhibitLabel: 'Application exhibit', projectId: 'p1796250405803' },
+  { code: 'AC-02', exhibit: 'architecture', exhibitLabel: 'System architecture exhibit', projectId: 'p1784617379093' },
+  { code: 'AC-03', exhibit: 'phone', exhibitLabel: 'Research exhibit', projectId: 'p_research_1' },
 ];
 
-// Edit here: experience order, most recent first. Ids from data/portfolio.json.
-// Entries not listed are appended in file order.
-const EXPERIENCE_ORDER = ['e1784619047885', 'e1', 'e2', 'e1784653962527'];
+// Edit here: volunteer experience order, most recent first. Ids from data/portfolio.json
+// ("experience" array). Entries not listed are appended in file order.
+const EXPERIENCE_ORDER = ['v-foss-uwu-2026', 'v-wif-uwu-2025'];
 
 // Edit here: CV. Put the file in /public (for example /public/cv.pdf) and set the path.
 const CV_URL: string | null = null;
@@ -113,11 +113,22 @@ function toProject(p: RawProject): ProjectContent {
 const allProjects = (raw.projects as RawProject[]).map(toProject);
 const projectById = new Map(allProjects.map((p) => [p.id, p]));
 
+// Preserve explicit capsule choices, but do not let a stale JSON id create an
+// empty capsule while a real project is hidden in the secondary list.
+const assignedProjectIds = new Set<string>();
+const configuredCapsuleProjects = CAPSULE_ASSIGNMENTS.map((slot) => {
+  if (!slot.projectId || assignedProjectIds.has(slot.projectId)) return null;
+  const project = projectById.get(slot.projectId) ?? null;
+  if (project) assignedProjectIds.add(project.id);
+  return project;
+});
+const fallbackProjects = allProjects.filter((project) => !assignedProjectIds.has(project.id));
+
 const capsules = CAPSULE_ASSIGNMENTS.map((slot) => ({
   code: slot.code,
   exhibit: slot.exhibit,
   exhibitLabel: slot.exhibitLabel,
-  project: slot.projectId ? projectById.get(slot.projectId) ?? null : null,
+  project: configuredCapsuleProjects.shift() ?? fallbackProjects.shift() ?? null,
 })) as PortfolioContent['capsules'];
 
 const capsuleIds = new Set(capsules.map((c) => c.project?.id).filter(Boolean));
@@ -165,12 +176,12 @@ const contact: ContactContent = {
 
 export const portfolio: PortfolioContent = {
   profile: {
-    name: text(raw.profile.name) ?? 'Sanjeewa Liyanage',
+    name: text(raw.profile.name) ?? 'Himali Thennakoon',
     title: text(raw.profile.title) ?? 'Title to be added',
     location: text(raw.profile.location),
     tagline: TAGLINE,
     about: text(raw.profile.about),
-    photo: '/sanjeewa_pro.png',
+    photo: '/himali.jpeg',
     education: (raw.profile.education ?? []).map((e) => ({
       id: e.id,
       institution: e.institution.trim(),

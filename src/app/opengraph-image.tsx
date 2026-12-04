@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Sanjeewa Liyanage — Full-Stack Developer";
+export const alt = "Himali Thennakoon — Full Stack Developer, QA Engineer and Business Analyst";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -50,17 +50,17 @@ export default function OpenGraphImage() {
             lineHeight: 1,
           }}
         >
-          Sanjeewa Liyanage
+          Himali Thennakoon
         </div>
         <div
           style={{
             color: "#5fffb1",
             display: "flex",
-            fontSize: 36,
+            fontSize: 30,
             marginTop: 28,
           }}
         >
-          Full-Stack Developer
+          Full Stack Developer · QA Engineer · Business Analyst
         </div>
         <div
           style={{
