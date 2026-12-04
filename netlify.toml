@@ -1,5 +1,5 @@
 [[redirects]]
-  from = "https://himali-portfolio.netlify.app/*"
+  from = "https://himalithennakoon.netlify.app/*"
   to = "https://himali.sancoresystems.com/:splat"
   status = 301
   force = true
