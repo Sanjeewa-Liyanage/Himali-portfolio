@@ -1,7 +1,7 @@
 'use client';
 
 // Secondary atmosphere: suspended particles (brighter inside the drone's spotlight),
-// small fish silhouettes and the swaying guide cable with its lamps.
+// and the swaying guide cable with its lamps.
 
 import { useFrame } from '@react-three/fiber';
 import { useMemo, useRef } from 'react';
@@ -11,7 +11,6 @@ import {
   BufferGeometry,
   CatmullRomCurve3,
   Color,
-  ConeGeometry,
   InstancedMesh,
   Mesh,
   MeshBasicMaterial,
@@ -23,7 +22,6 @@ import {
   TubeGeometry,
   Vector3,
 } from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { dive, isReducedMotion, rt } from '../journey/store';
 import { BEACON, SKILL_STATION, SURFACE_STATION } from '../journey/world';
 import { materials } from './materials';
@@ -110,69 +108,6 @@ export function MarineSnow({ count }: { count: number }) {
   });
 
   return <points ref={ref} geometry={geometry} material={material} frustumCulled={false} />;
-}
-
-const SCHOOLS = [
-  { center: new Vector3(-9, -11, -9), rx: 7, rz: 4, speed: 0.12 },
-  { center: new Vector3(10, -31, -11), rx: 6, rz: 3.5, speed: -0.1 },
-  { center: new Vector3(-11, -47, -10), rx: 6, rz: 3, speed: 0.09 },
-];
-const PER_SCHOOL = 7;
-
-export function Fish({ schools }: { schools: number }) {
-  const ref = useRef<InstancedMesh>(null);
-  const count = schools * PER_SCHOOL;
-  const geometry = useMemo(() => {
-    const body = new SphereGeometry(1, 10, 6);
-    body.scale(0.07, 0.11, 0.26);
-    const tail = new ConeGeometry(0.09, 0.14, 3);
-    tail.rotateX(Math.PI / 2);
-    tail.scale(0.25, 1, 1);
-    tail.translate(0, 0, -0.32);
-    const merged = mergeGeometries([body.toNonIndexed(), tail.toNonIndexed()]);
-    return merged ?? body;
-  }, []);
-  const material = useMemo(() => new MeshStandardMaterial({ color: '#0d222b', roughness: 0.6, metalness: 0.3 }), []);
-  const offsets = useMemo(() => {
-    const rnd = seeded(7);
-    return Array.from({ length: SCHOOLS.length * PER_SCHOOL }, () => ({
-      a: rnd() * 0.9,
-      y: (rnd() - 0.5) * 1.4,
-      r: 0.8 + rnd() * 0.5,
-      s: 0.7 + rnd() * 0.6,
-    }));
-  }, []);
-  const dummy = useMemo(() => new Object3D(), []);
-  const ahead = useMemo(() => new Vector3(), []);
-
-  useFrame((state) => {
-    const mesh = ref.current;
-    if (!mesh) return;
-    const reduced = isReducedMotion(dive.get());
-    const t = reduced ? 0 : state.clock.elapsedTime;
-    for (let i = 0; i < count; i++) {
-      const school = SCHOOLS[Math.floor(i / PER_SCHOOL)];
-      const o = offsets[i];
-      const a = t * school.speed + o.a;
-      const place = (angle: number, out: Vector3) =>
-        out.set(
-          school.center.x + Math.cos(angle) * school.rx * o.r,
-          school.center.y + o.y + Math.sin(t * 0.4 + i) * 0.2,
-          school.center.z + Math.sin(angle) * school.rz * o.r,
-        );
-      place(a, dummy.position);
-      place(a + 0.05 * Math.sign(school.speed), ahead);
-      dummy.lookAt(ahead);
-      dummy.rotateY(reduced ? 0 : Math.sin(t * 6 + i) * 0.12);
-      dummy.scale.setScalar(o.s);
-      dummy.updateMatrix();
-      mesh.setMatrixAt(i, dummy.matrix);
-    }
-    mesh.instanceMatrix.needsUpdate = true;
-  });
-
-  if (count === 0) return null;
-  return <instancedMesh ref={ref} args={[geometry, material, count]} frustumCulled={false} />;
 }
 
 // The guide cable runs from the surface station down past every area to the beacon.

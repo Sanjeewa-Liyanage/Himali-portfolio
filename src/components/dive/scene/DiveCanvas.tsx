@@ -8,11 +8,12 @@ import { useEffect, useState } from 'react';
 import { portfolio } from '@/content/portfolio';
 import { dive, rt, useDive } from '../journey/store';
 import { NARROW_QUERY, useMedia } from '../useMedia';
-import { GuideCable, Fish, MarineSnow } from './Atmosphere';
+import { GuideCable, MarineSnow } from './Atmosphere';
 import { Bubbles } from './Bubbles';
 import { Capsule } from './Capsule';
 import { CameraRig } from './CameraRig';
 import { Drone } from './Drone';
+import { MarineLife } from './life/MarineLife';
 import { Ocean } from './Ocean';
 import { Beacon, LogStation, SkillStation, SurfaceStation } from './Stations';
 import { LOG_STATIONS } from '../journey/world';
@@ -70,7 +71,7 @@ export default function DiveCanvas() {
       <CameraRig mobile={mobile} />
       <Ocean lowEffects={lowEffects} />
       <MarineSnow count={lowEffects ? 500 : mobile ? 900 : 1700} />
-      <Fish schools={lowEffects ? 1 : mobile ? 2 : 3} />
+      <MarineLife lowEffects={lowEffects} mobile={mobile} />
       <GuideCable />
       <Bubbles />
       <Drone mobile={mobile} />

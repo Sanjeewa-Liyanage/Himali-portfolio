@@ -490,6 +490,43 @@ body {
   font-size: 10px;
   color: var(--amber);
 }
+.gauge__sea {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  animation: sea-in 0.9s ease-out both;
+}
+.gauge__sea-name {
+  font-size: 12px;
+  color: var(--spot);
+}
+.gauge__sea-name .mono {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+.gauge__sea-light {
+  font-size: 10.5px;
+  color: var(--amber);
+}
+.gauge__sea-life {
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+@keyframes sea-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gauge__sea {
+    animation: none;
+  }
+}
 .gauge__track {
   position: relative;
   height: 170px;
@@ -1048,6 +1085,19 @@ body {
     font-size: 12px;
   }
   .gauge__track {
+    display: none;
+  }
+  .gauge__sea {
+    margin-top: 4px;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .gauge__sea-name {
+    font-size: 11px;
+  }
+  .gauge__sea-name .mono,
+  .gauge__sea-light,
+  .gauge__sea-life {
     display: none;
   }
 

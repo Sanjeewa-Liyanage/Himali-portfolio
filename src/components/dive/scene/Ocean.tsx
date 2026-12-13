@@ -172,7 +172,7 @@ function LightShafts({ count }: { count: number }) {
   );
 }
 
-function rockGeometry(radius: number, height: number, seed: number, taper = 0.85) {
+export function rockGeometry(radius: number, height: number, seed: number, taper = 0.85) {
   const g = new CylinderGeometry(radius * taper, radius * 1.15, height, 14, 5);
   const pos = g.attributes.position;
   for (let i = 0; i < pos.count; i++) {
@@ -232,48 +232,25 @@ function CliffWall() {
   return <mesh geometry={geometry} material={materials().rockDark} position={[0, -60, -19]} />;
 }
 
+const FLOOR_Y = -73.4;
+const FLOOR_Z = -10;
+const floorHeight = (x: number, z: number) => fbm(x * 0.08, 0, z * 0.08) * 1.8 + Math.max(0, -z - 6) * 0.25;
+
+/** World height of the seafloor surface at (x, z), for resting creatures on it. */
+export const seafloorY = (x: number, z: number) => FLOOR_Y + floorHeight(x, z - FLOOR_Z);
+
 function Seafloor() {
   const geometry = useMemo(() => {
     const g = new PlaneGeometry(150, 110, 70, 50);
     g.rotateX(-Math.PI / 2);
     const pos = g.attributes.position;
     for (let i = 0; i < pos.count; i++) {
-      const x = pos.getX(i);
-      const z = pos.getZ(i);
-      const y = fbm(x * 0.08, 0, z * 0.08) * 1.8 + Math.max(0, -z - 6) * 0.25;
-      pos.setY(i, y);
+      pos.setY(i, floorHeight(pos.getX(i), pos.getZ(i)));
     }
     g.computeVertexNormals();
     return g;
   }, []);
-  return <mesh geometry={geometry} material={materials().rock} position={[0, -73.4, -10]} />;
-}
-
-/** A slow, distant whale-like silhouette near the upper water column. */
-function DistantSilhouette() {
-  const ref = useRef<Group>(null);
-  const m = materials();
-  useFrame((state) => {
-    const g = ref.current;
-    if (!g) return;
-    const reduced = isReducedMotion(dive.get());
-    const t = reduced ? 20 : state.clock.elapsedTime;
-    g.position.set(-70 + ((t * 0.9) % 140), -9 + Math.sin(t * 0.05) * 1.5, -48);
-    g.rotation.z = Math.sin(t * 0.3) * 0.04;
-  });
-  return (
-    <group ref={ref}>
-      <mesh material={m.rockDark} scale={[7, 1.5, 1.7]}>
-        <sphereGeometry args={[1, 16, 10]} />
-      </mesh>
-      <mesh material={m.rockDark} position={[-7.4, 0.2, 0]} rotation={[0, 0, Math.PI / 2]} scale={[1.6, 0.6, 0.25]}>
-        <coneGeometry args={[1, 2.4, 3]} />
-      </mesh>
-      <mesh material={m.rockDark} position={[1.5, -1.2, 0.8]} rotation={[0.4, 0, -0.5]} scale={[1.8, 0.15, 0.5]}>
-        <sphereGeometry args={[1, 8, 6]} />
-      </mesh>
-    </group>
-  );
+  return <mesh geometry={geometry} material={materials().rock} position={[0, FLOOR_Y, FLOOR_Z]} />;
 }
 
 export function Ocean({ lowEffects }: { lowEffects: boolean }) {
@@ -286,7 +263,6 @@ export function Ocean({ lowEffects }: { lowEffects: boolean }) {
       <LightShafts count={lowEffects ? 3 : 7} />
       <CliffWall />
       <Seafloor />
-      <DistantSilhouette />
 
       {/* Distant pinnacles: a few silhouettes, not a skyline */}
       <Rock position={[-34, -18, -40]} radius={4} height={60} seed={3} taper={0.18} dark />
