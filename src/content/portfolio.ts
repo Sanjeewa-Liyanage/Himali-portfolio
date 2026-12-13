@@ -1,15 +1,15 @@
 // Personal content for the Deep-Sea Archive.
 //
-// Source of truth for profile, projects, experience and skills is data/portfolio.json
-// (also editable through the hidden admin overlay, Ctrl+Shift+A). This file maps that
-// data into typed content and holds the archive-specific choices:
+// Source of truth for profile, projects, experience and skills is data/portfolio.json,
+// or the copy saved through the hidden admin overlay (Ctrl+Shift+A), which the page loads
+// on each request (see lib/storage.ts). buildPortfolio() maps that data into typed content and holds the archive-specific choices:
 //   - which three projects sit in the capsules, and their exhibit form
 //   - the experience order
 //   - contact destinations, including the optional CV file
 //
 // Anything not supplied stays null and is shown as a clearly marked placeholder.
 
-import raw from '../../data/portfolio.json';
+import bundled from '../../data/portfolio.json';
 import type {
   CapsuleSlot,
   ContactContent,
@@ -110,91 +110,101 @@ function toProject(p: RawProject): ProjectContent {
   };
 }
 
-const allProjects = (raw.projects as RawProject[]).map(toProject);
-const projectById = new Map(allProjects.map((p) => [p.id, p]));
+/** Raw shape of data/portfolio.json (and of the copy saved from the control panel). */
+export type RawPortfolio = typeof bundled & { profile: { photo?: string } };
 
-// Preserve explicit capsule choices, but do not let a stale JSON id create an
-// empty capsule while a real project is hidden in the secondary list.
-const assignedProjectIds = new Set<string>();
-const configuredCapsuleProjects = CAPSULE_ASSIGNMENTS.map((slot) => {
-  if (!slot.projectId || assignedProjectIds.has(slot.projectId)) return null;
-  const project = projectById.get(slot.projectId) ?? null;
-  if (project) assignedProjectIds.add(project.id);
-  return project;
-});
-const fallbackProjects = allProjects.filter((project) => !assignedProjectIds.has(project.id));
+/** The bundled data, used until something is saved from the control panel. */
+export const bundledData = bundled as RawPortfolio;
 
-const capsules = CAPSULE_ASSIGNMENTS.map((slot) => ({
-  code: slot.code,
-  exhibit: slot.exhibit,
-  exhibitLabel: slot.exhibitLabel,
-  project: configuredCapsuleProjects.shift() ?? fallbackProjects.shift() ?? null,
-})) as PortfolioContent['capsules'];
+/** Maps raw portfolio data into the typed content the archive renders. */
+export function buildPortfolio(raw: RawPortfolio): PortfolioContent {
+  const allProjects = (raw.projects as RawProject[]).map(toProject);
+  const projectById = new Map(allProjects.map((p) => [p.id, p]));
 
-const capsuleIds = new Set(capsules.map((c) => c.project?.id).filter(Boolean));
-const otherProjects = allProjects.filter((p) => !capsuleIds.has(p.id));
+  // Preserve explicit capsule choices, but do not let a stale JSON id create an
+  // empty capsule while a real project is hidden in the secondary list.
+  const assignedProjectIds = new Set<string>();
+  const configuredCapsuleProjects = CAPSULE_ASSIGNMENTS.map((slot) => {
+    if (!slot.projectId || assignedProjectIds.has(slot.projectId)) return null;
+    const project = projectById.get(slot.projectId) ?? null;
+    if (project) assignedProjectIds.add(project.id);
+    return project;
+  });
+  const fallbackProjects = allProjects.filter((project) => !assignedProjectIds.has(project.id));
 
-const rawExperience = raw.experience as RawExperience[];
-const orderedExperience = [
-  ...EXPERIENCE_ORDER.map((id) => rawExperience.find((e) => e.id === id)).filter((e): e is RawExperience => Boolean(e)),
-  ...rawExperience.filter((e) => !EXPERIENCE_ORDER.includes(e.id)),
-];
-const experience: ExperienceEntry[] = orderedExperience.map((e, i) => ({
-  id: e.id,
-  code: `LOG-${String(i + 1).padStart(2, '0')}`,
-  role: text(e.role) ?? 'Role to be added',
-  organisation: text(e.organization) ?? 'Organisation to be added',
-  dates: text(e.timestamp) ?? 'Dates to be added',
-  responsibilities: (e.breakdown ?? []).map((b) => b.trim()).filter(Boolean),
-}));
+  const capsules = CAPSULE_ASSIGNMENTS.map((slot) => ({
+    code: slot.code,
+    exhibit: slot.exhibit,
+    exhibitLabel: slot.exhibitLabel,
+    project: configuredCapsuleProjects.shift() ?? fallbackProjects.shift() ?? null,
+  })) as PortfolioContent['capsules'];
 
-const skillMap = new Map<string, string[]>();
-for (const s of raw.skills as RawSkill[]) {
-  const category = s.category ?? 'Other';
-  const name = text(s.name);
-  if (!name) continue;
-  const list = skillMap.get(category) ?? [];
-  // The same tool can appear under two categories; keep its first occurrence only.
-  const seen = [...skillMap.values()].some((l) => l.some((n) => n.toLowerCase() === name.toLowerCase()));
-  if (!seen) list.push(name);
-  skillMap.set(category, list);
+  const capsuleIds = new Set(capsules.map((c) => c.project?.id).filter(Boolean));
+  const otherProjects = allProjects.filter((p) => !capsuleIds.has(p.id));
+
+  const rawExperience = raw.experience as RawExperience[];
+  const orderedExperience = [
+    ...EXPERIENCE_ORDER.map((id) => rawExperience.find((e) => e.id === id)).filter((e): e is RawExperience => Boolean(e)),
+    ...rawExperience.filter((e) => !EXPERIENCE_ORDER.includes(e.id)),
+  ];
+  const experience: ExperienceEntry[] = orderedExperience.map((e, i) => ({
+    id: e.id,
+    code: `LOG-${String(i + 1).padStart(2, '0')}`,
+    role: text(e.role) ?? 'Role to be added',
+    organisation: text(e.organization) ?? 'Organisation to be added',
+    dates: text(e.timestamp) ?? 'Dates to be added',
+    responsibilities: (e.breakdown ?? []).map((b) => b.trim()).filter(Boolean),
+  }));
+
+  const skillMap = new Map<string, string[]>();
+  for (const s of raw.skills as RawSkill[]) {
+    const category = s.category ?? 'Other';
+    const name = text(s.name);
+    if (!name) continue;
+    const list = skillMap.get(category) ?? [];
+    // The same tool can appear under two categories; keep its first occurrence only.
+    const seen = [...skillMap.values()].some((l) => l.some((n) => n.toLowerCase() === name.toLowerCase()));
+    if (!seen) list.push(name);
+    skillMap.set(category, list);
+  }
+  const skillGroups: SkillGroup[] = [
+    ...SKILL_GROUP_ORDER.filter((c) => skillMap.has(c)),
+    ...[...skillMap.keys()].filter((c) => !SKILL_GROUP_ORDER.includes(c)),
+  ]
+    .map((c) => ({ id: c.toLowerCase(), label: SKILL_GROUP_LABELS[c] ?? c, skills: skillMap.get(c) ?? [] }))
+    .filter((g) => g.skills.length > 0);
+
+  const email = text(raw.profile.email);
+  const contact: ContactContent = {
+    email,
+    github: url(raw.profile.github),
+    linkedin: url(raw.profile.linkedin),
+    cvUrl: CV_URL,
+  };
+
+  return {
+    profile: {
+      name: text(raw.profile.name) ?? 'Himali Thennakoon',
+      title: text(raw.profile.title) ?? 'Title to be added',
+      location: text(raw.profile.location),
+      tagline: TAGLINE,
+      about: text(raw.profile.about),
+      // Uploaded through the control panel; falls back to the bundled portrait.
+      photo: text(raw.profile.photo) ?? '/himali.jpeg',
+      education: (raw.profile.education ?? []).map((e) => ({
+        id: e.id,
+        institution: e.institution.trim(),
+        qualification: e.areaOfStudy.trim(),
+        dates: e.year.trim(),
+      })),
+    },
+    capsules,
+    otherProjects,
+    experience,
+    skillGroups,
+    contact,
+  };
 }
-const skillGroups: SkillGroup[] = [
-  ...SKILL_GROUP_ORDER.filter((c) => skillMap.has(c)),
-  ...[...skillMap.keys()].filter((c) => !SKILL_GROUP_ORDER.includes(c)),
-]
-  .map((c) => ({ id: c.toLowerCase(), label: SKILL_GROUP_LABELS[c] ?? c, skills: skillMap.get(c) ?? [] }))
-  .filter((g) => g.skills.length > 0);
-
-const email = text(raw.profile.email);
-const contact: ContactContent = {
-  email,
-  github: url(raw.profile.github),
-  linkedin: url(raw.profile.linkedin),
-  cvUrl: CV_URL,
-};
-
-export const portfolio: PortfolioContent = {
-  profile: {
-    name: text(raw.profile.name) ?? 'Himali Thennakoon',
-    title: text(raw.profile.title) ?? 'Title to be added',
-    location: text(raw.profile.location),
-    tagline: TAGLINE,
-    about: text(raw.profile.about),
-    photo: '/himali.jpeg',
-    education: (raw.profile.education ?? []).map((e) => ({
-      id: e.id,
-      institution: e.institution.trim(),
-      qualification: e.areaOfStudy.trim(),
-      dates: e.year.trim(),
-    })),
-  },
-  capsules,
-  otherProjects,
-  experience,
-  skillGroups,
-  contact,
-};
 
 /** Placeholder copy, kept in one place so it is easy to find and replace. */
 export const PLACEHOLDER = {

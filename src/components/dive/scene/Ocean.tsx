@@ -23,7 +23,6 @@ import {
 } from 'three';
 import { dive, isReducedMotion } from '../journey/store';
 import { BEACON, CAPSULES, LOG_STATIONS, SKILL_STATION, SURFACE_STATION } from '../journey/world';
-import { portfolio } from '@/content/portfolio';
 import { gradientTexture, materials, surfaceTexture } from './materials';
 import { fbm, seeded } from './noise';
 
@@ -253,7 +252,7 @@ function Seafloor() {
   return <mesh geometry={geometry} material={materials().rock} position={[0, FLOOR_Y, FLOOR_Z]} />;
 }
 
-export function Ocean({ lowEffects }: { lowEffects: boolean }) {
+export function Ocean({ lowEffects, experienceCount }: { lowEffects: boolean; experienceCount: number }) {
   const dome = useRef<Mesh>(null);
   return (
     <>
@@ -276,7 +275,7 @@ export function Ocean({ lowEffects }: { lowEffects: boolean }) {
         <Rock key={i} position={c.position} radius={1.25} height={2.6} seed={5 + i} taper={0.92} />
       ))}
       <Rock position={[7.6, -42.4, -6]} radius={6.5} height={4} seed={9} scale={[1, 1, 0.75]} />
-      {LOG_STATIONS.slice(0, portfolio.experience.length).map((l, i) => (
+      {LOG_STATIONS.slice(0, experienceCount).map((l, i) => (
         <Rock key={i} position={[l.position[0], l.position[1] + 0.02, l.position[2]]} radius={0.95} height={2.2} seed={30 + i} />
       ))}
       <Rock position={[SKILL_STATION.position[0], SKILL_STATION.position[1], SKILL_STATION.position[2]]} radius={4.6} height={3.2} seed={17} scale={[1, 1, 0.8]} taper={0.95} />

@@ -5,7 +5,8 @@
 
 import dynamic from 'next/dynamic';
 import { Component, useEffect, type ReactNode } from 'react';
-import { portfolio } from '@/content/portfolio';
+import type { PortfolioContent } from '@/content/types';
+import { PortfolioProvider } from './PortfolioContext';
 import { setSound, suspendSound } from './audio';
 import { closeTarget, loadVisited, readScroll, setTextView } from './journey/actions';
 import { dive, useDive } from './journey/store';
@@ -55,7 +56,7 @@ function SceneStatus() {
   );
 }
 
-export default function DeepSeaArchive() {
+export default function DeepSeaArchive({ content: portfolio }: { content: PortfolioContent }) {
   const textView = useDive((s) => s.textView);
   const renderer = useDive((s) => s.renderer);
 
@@ -103,7 +104,7 @@ export default function DeepSeaArchive() {
   const showCanvas = renderer === 'loading' || renderer === 'ready';
 
   return (
-    <>
+    <PortfolioProvider value={portfolio}>
       <noscript>
         <style>{NOSCRIPT_CSS}</style>
       </noscript>
@@ -143,6 +144,6 @@ export default function DeepSeaArchive() {
 
       <TextView content={portfolio} />
       <DetailDialog content={portfolio} />
-    </>
+    </PortfolioProvider>
   );
 }

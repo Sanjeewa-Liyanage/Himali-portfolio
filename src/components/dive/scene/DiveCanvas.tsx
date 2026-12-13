@@ -5,7 +5,7 @@
 import { Environment, Lightformer, PerformanceMonitor } from '@react-three/drei';
 import { Canvas } from '@react-three/fiber';
 import { useEffect, useState } from 'react';
-import { portfolio } from '@/content/portfolio';
+import { usePortfolio } from '../PortfolioContext';
 import { dive, rt, useDive } from '../journey/store';
 import { NARROW_QUERY, useMedia } from '../useMedia';
 import { GuideCable, MarineSnow } from './Atmosphere';
@@ -17,8 +17,11 @@ import { MarineLife } from './life/MarineLife';
 import { Ocean } from './Ocean';
 import { Beacon, LogStation, SkillStation, SurfaceStation } from './Stations';
 import { LOG_STATIONS } from '../journey/world';
+import { setSkillGroups } from './pose';
 
 export default function DiveCanvas() {
+  const portfolio = usePortfolio();
+  setSkillGroups(portfolio.skillGroups);
   const lowEffects = useDive((s) => s.lowEffects);
   const textView = useDive((s) => s.textView);
   const mobile = useMedia(NARROW_QUERY);
@@ -69,7 +72,7 @@ export default function DiveCanvas() {
       </Environment>
 
       <CameraRig mobile={mobile} />
-      <Ocean lowEffects={lowEffects} />
+      <Ocean lowEffects={lowEffects} experienceCount={portfolio.experience.length} />
       <MarineSnow count={lowEffects ? 500 : mobile ? 900 : 1700} />
       <MarineLife lowEffects={lowEffects} mobile={mobile} />
       <GuideCable />

@@ -1,8 +1,13 @@
 import DeepSeaArchive from '@/components/dive/DeepSeaArchive';
 import { SITE_DESCRIPTION, SITE_URL } from '@/lib/site';
-import data from '../../data/portfolio.json';
+import { buildPortfolio } from '@/content/portfolio';
+import { getPortfolioData } from '@/lib/storage';
 
-export default function Home() {
+// Read the saved portfolio on every request so control-panel edits show without a rebuild.
+export const dynamic = 'force-dynamic';
+
+export default async function Home() {
+  const data = await getPortfolioData();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -10,7 +15,7 @@ export default function Home() {
     "jobTitle": data.profile.title,
     "url": SITE_URL,
     "mainEntityOfPage": SITE_URL,
-    "image": `${SITE_URL}/himali.jpeg`,
+    "image": `${SITE_URL}${data.profile.photo || '/himali.jpeg'}`,
     "description": SITE_DESCRIPTION,
     "email": data.profile.email,
     "sameAs": [data.profile.github, data.profile.linkedin],
@@ -59,7 +64,7 @@ export default function Home() {
           __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
         }}
       />
-      <DeepSeaArchive />
+      <DeepSeaArchive content={buildPortfolio(data)} />
     </>
   );
 }

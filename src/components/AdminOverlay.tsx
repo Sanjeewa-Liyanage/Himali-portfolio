@@ -3,9 +3,9 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Terminal, X, Save, Plus, Trash2, Upload, Download } from 'lucide-react';
+import { Terminal, X, Save, Plus, Trash2, Upload, Download, ImagePlus, ArrowUp, ArrowDown } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import portfolioDataJson from '../../data/portfolio.json';
+import portfolioDataJson from '../../data/portfolio.json'; // fallback until the saved copy loads
 
 export default function AdminOverlay() {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,7 +16,41 @@ export default function AdminOverlay() {
   const [portfolioData, setPortfolioData] = useState<any>(portfolioDataJson);
   const [isSaving, setIsSaving] = useState(false);
   const [activeTab, setActiveTab] = useState<'profile' | 'projects' | 'skills' | 'experience'>('profile');
+  const [uploading, setUploading] = useState<string | null>(null);
   const router = useRouter();
+
+  /** Uploads an image and returns its URL, or null after telling the user why it failed. */
+  const uploadImage = async (file: File, prefix: string, busyKey: string): Promise<string | null> => {
+    setUploading(busyKey);
+    try {
+      const form = new FormData();
+      form.append('file', file);
+      form.append('prefix', prefix);
+      const res = await fetch('/api/images', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${passkey}` },
+        body: form,
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.url) {
+        alert(`UPLOAD FAILED: ${body.error || res.statusText}`);
+        return null;
+      }
+      return body.url as string;
+    } catch (error) {
+      console.error(error);
+      alert('UPLOAD FAILED');
+      return null;
+    } finally {
+      setUploading(null);
+    }
+  };
+
+  const setProjectScreenshots = (index: number, shots: { src: string; alt: string }[]) => {
+    const newProjs = [...portfolioData.projects];
+    newProjs[index] = { ...newProjs[index], screenshots: shots };
+    setPortfolioData({ ...portfolioData, projects: newProjs });
+  };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -34,6 +68,13 @@ export default function AdminOverlay() {
     if (passkey === 'sudo' || passkey === process.env.NEXT_PUBLIC_ADMIN_PASSKEY) {
       setIsAuthenticated(true);
       setAuthError('');
+      // Edit the currently saved data, not the copy bundled at build time.
+      fetch('/api/portfolio', { headers: { Authorization: `Bearer ${passkey}` }, cache: 'no-store' })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((saved) => {
+          if (saved && typeof saved === 'object') setPortfolioData(saved);
+        })
+        .catch((error) => console.error('Could not load saved portfolio data:', error));
     } else {
       setAuthError('ACCESS_DENIED: Invalid Passkey');
     }
@@ -220,6 +261,57 @@ export default function AdminOverlay() {
                                   value={portfolioData.profile.about || ''}
                                   onChange={e => setPortfolioData({ ...portfolioData, profile: { ...portfolioData.profile, about: e.target.value } })}
                                 />
+                              </div>
+                            </div>
+
+                            {/* Profile photo */}
+                            <div>
+                              <div className="flex items-center justify-between mb-3 border-b border-white/10 pb-2">
+                                <span className="text-xs text-gray-400">Profile photo</span>
+                              </div>
+                              <div className="flex items-center gap-4">
+                                {/* eslint-disable-next-line @next/next/no-img-element -- preview of an uploaded file */}
+                                <img
+                                  src={portfolioData.profile.photo || '/himali.jpeg'}
+                                  alt="Current profile photo"
+                                  className="w-24 h-24 rounded-full object-cover border border-white/10"
+                                />
+                                <div className="space-y-2">
+                                  <input
+                                    type="file"
+                                    accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+                                    id="profile-photo-upload"
+                                    className="hidden"
+                                    onChange={async (e) => {
+                                      const file = e.target.files?.[0];
+                                      e.target.value = '';
+                                      if (!file) return;
+                                      const url = await uploadImage(file, 'profile', 'profile');
+                                      if (url) setPortfolioData({ ...portfolioData, profile: { ...portfolioData.profile, photo: url } });
+                                    }}
+                                  />
+                                  <button
+                                    onClick={() => document.getElementById('profile-photo-upload')?.click()}
+                                    disabled={uploading !== null}
+                                    className="flex items-center gap-2 px-3 py-1.5 bg-neon-cyan/10 text-neon-cyan border border-neon-cyan/50 rounded hover:bg-neon-cyan/20 transition-colors text-xs disabled:opacity-50"
+                                  >
+                                    <ImagePlus size={14} />
+                                    {uploading === 'profile' ? 'UPLOADING...' : 'UPLOAD NEW PHOTO'}
+                                  </button>
+                                  {portfolioData.profile.photo && (
+                                    <button
+                                      onClick={() => {
+                                        const { photo: _photo, ...rest } = portfolioData.profile;
+                                        void _photo;
+                                        setPortfolioData({ ...portfolioData, profile: rest });
+                                      }}
+                                      className="block text-xs text-gray-500 hover:text-white"
+                                    >
+                                      Reset to default photo
+                                    </button>
+                                  )}
+                                  <p className="text-[10px] text-gray-500">JPEG, PNG, WebP, GIF or AVIF, up to 5 MB. A square image works best. Click COMMIT CHANGES to save.</p>
+                                </div>
                               </div>
                             </div>
 
@@ -435,6 +527,76 @@ export default function AdminOverlay() {
                                           setPortfolioData({ ...portfolioData, projects: newProjs });
                                         }}
                                       />
+                                    </div>
+                                    <div className="col-span-2">
+                                      <div className="flex items-center justify-between mb-2">
+                                        <label className="block text-xs text-gray-500">Screenshots</label>
+                                        <input
+                                          type="file"
+                                          multiple
+                                          accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+                                          id={`shots-${proj.id}`}
+                                          className="hidden"
+                                          onChange={async (e) => {
+                                            const files = Array.from(e.target.files ?? []);
+                                            e.target.value = '';
+                                            const added: { src: string; alt: string }[] = [];
+                                            for (const file of files) {
+                                              const url = await uploadImage(file, String(proj.id), `shots-${proj.id}`);
+                                              if (url) added.push({ src: url, alt: `${String(proj.title).trim()} screenshot` });
+                                            }
+                                            if (added.length) setProjectScreenshots(index, [...(proj.screenshots || []), ...added]);
+                                          }}
+                                        />
+                                        <button
+                                          onClick={() => document.getElementById(`shots-${proj.id}`)?.click()}
+                                          disabled={uploading !== null}
+                                          className="text-emerald-400 hover:text-emerald-300 flex items-center gap-1 text-xs disabled:opacity-50"
+                                        >
+                                          <ImagePlus size={14} /> {uploading === `shots-${proj.id}` ? 'UPLOADING...' : 'ADD_IMAGES'}
+                                        </button>
+                                      </div>
+                                      {(proj.screenshots || []).length === 0 ? (
+                                        <p className="text-[10px] text-gray-500">No screenshots yet.</p>
+                                      ) : (
+                                        <div className="space-y-2">
+                                          {(proj.screenshots as { src: string; alt: string }[]).map((shot, si, shots) => (
+                                            <div key={shot.src} className="flex items-center gap-3 p-2 border border-white/5 bg-black/30 rounded">
+                                              {/* eslint-disable-next-line @next/next/no-img-element -- preview of an uploaded file */}
+                                              <img src={shot.src} alt="" className="w-20 h-12 object-cover rounded border border-white/10" />
+                                              <input
+                                                className="flex-1 bg-black/50 border border-white/10 rounded px-2 py-1 text-white text-xs focus:border-neon-cyan outline-none"
+                                                placeholder="Describe the image (alt text)"
+                                                value={shot.alt}
+                                                onChange={e => setProjectScreenshots(index, shots.map((s, k) => (k === si ? { ...s, alt: e.target.value } : s)))}
+                                              />
+                                              <button
+                                                aria-label="Move up"
+                                                disabled={si === 0}
+                                                onClick={() => { const arr = [...shots]; [arr[si - 1], arr[si]] = [arr[si], arr[si - 1]]; setProjectScreenshots(index, arr); }}
+                                                className="text-gray-500 hover:text-white disabled:opacity-20"
+                                              >
+                                                <ArrowUp size={14} />
+                                              </button>
+                                              <button
+                                                aria-label="Move down"
+                                                disabled={si === shots.length - 1}
+                                                onClick={() => { const arr = [...shots]; [arr[si + 1], arr[si]] = [arr[si], arr[si + 1]]; setProjectScreenshots(index, arr); }}
+                                                className="text-gray-500 hover:text-white disabled:opacity-20"
+                                              >
+                                                <ArrowDown size={14} />
+                                              </button>
+                                              <button
+                                                aria-label="Remove screenshot"
+                                                onClick={() => setProjectScreenshots(index, shots.filter((_, k) => k !== si))}
+                                                className="text-red-500/50 hover:text-red-500"
+                                              >
+                                                <Trash2 size={14} />
+                                              </button>
+                                            </div>
+                                          ))}
+                                        </div>
+                                      )}
                                     </div>
                                   </div>
                                 </div>

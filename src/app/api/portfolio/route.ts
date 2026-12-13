@@ -1,9 +1,17 @@
 import { NextResponse } from 'next/server';
-import { updatePortfolioData } from '@/lib/storage';
+import { getPortfolioData, isPortfolio, updatePortfolioData } from '@/lib/storage';
 
 export const dynamic = 'force-dynamic';
 
 const ADMIN_PASSKEY = process.env.ADMIN_PASSKEY || 'sudo';
+
+// GET the current saved data for the control panel (Requires Authentication)
+export async function GET(request: Request) {
+  if (request.headers.get('Authorization') !== `Bearer ${ADMIN_PASSKEY}`) {
+    return NextResponse.json({ error: 'Unauthorized: Invalid Passkey' }, { status: 401 });
+  }
+  return NextResponse.json(await getPortfolioData(), { headers: { 'Cache-Control': 'no-store' } });
+}
 
 // PUT to update the portfolio data (Requires Authentication)
 export async function PUT(request: Request) {
@@ -16,7 +24,7 @@ export async function PUT(request: Request) {
 
     const body = await request.json();
     
-    if (!body || typeof body !== 'object') {
+    if (!isPortfolio(body)) {
       return NextResponse.json({ error: 'Invalid payload' }, { status: 400 });
     }
 

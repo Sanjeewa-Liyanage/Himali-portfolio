@@ -173,7 +173,7 @@ export function AboutDetails({ profile, level }: { profile: ProfileContent; leve
   return (
     <div className="detail about">
       {profile.photo && (
-        <img className="about__photo" src={profile.photo} alt={`Portrait of ${profile.name}`} width={120} height={120} loading="lazy" />
+        <img className="about__photo" src={profile.photo} alt={`Portrait of ${profile.name}`} width={200} height={200} loading="lazy" />
       )}
       <p className="detail__lede">
         {profile.title}
